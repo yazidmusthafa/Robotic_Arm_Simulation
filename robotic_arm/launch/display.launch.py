@@ -7,6 +7,8 @@ from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch_ros.actions import Node
 import xacro
 
+# Try without Xacro Next time
+
 def generate_launch_description():
     pkg_path = get_package_share_directory('robotic_arm')
     file_subpath = 'urdf/arm_assembly_1.urdf'
