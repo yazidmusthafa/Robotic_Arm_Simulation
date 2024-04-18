@@ -5,7 +5,9 @@ from launch  import LaunchDescription
 from launch.substitutions import LaunchConfiguration
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch_ros.actions import Node
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 import xacro
+from moveit_configs_utils import MoveItConfigsBuilder
 
 # Try without Xacro Next time
 
@@ -15,6 +17,11 @@ def generate_launch_description():
     default_model_path = os.path.join(pkg_path,file_subpath)
     robot_description_raw = xacro.process_file(default_model_path).toxml()
     default_rviz_config_path = os.path.join(pkg_path, 'rviz/urdf.rviz')
+
+    gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([os.path.join(
+            get_package_share_directory('gazebo_ros'), 'launch'), '/gazebo.launch.py']), 
+    )
 
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
@@ -28,6 +35,12 @@ def generate_launch_description():
         executable='joint_state_publisher_gui',
         name='joint_state_publisher_gui'
     )
+
+    # spawn_entity = Node(package='gazebo_ros', 
+    #                     executable='spawn_entity.py',
+    #                     arguments=['-topic', '/robot_description',
+    #                             '-entity', 'robotic_arm'],
+    #                     output='screen')
     
     rviz2_node = Node(
         name='rviz2',
@@ -40,7 +53,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(name='rvizconfig', default_value=default_rviz_config_path,
                                             description='Absolute path to rviz config file'),
-        joint_state_publisher_gui_node,
+        gazebo,
         robot_state_publisher_node,
+        # spawn_entity,
+        joint_state_publisher_gui_node,
         rviz2_node
     ])
