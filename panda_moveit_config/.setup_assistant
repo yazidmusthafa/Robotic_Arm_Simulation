@@ -7,7 +7,7 @@ moveit_setup_assistant_config:
   package_settings:
     author_name: yazid
     author_email: yazid@gmail.com
-    generated_timestamp: 1713449693
+    generated_timestamp: 1713974894
   control_xacro:
     command:
       - position
