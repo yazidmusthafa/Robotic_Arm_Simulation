@@ -12,9 +12,6 @@ def generate_launch_description():
         MoveItConfigsBuilder("robotic_arm", package_name="robotic_arm_v3")
         .robot_description(file_path="config/robotic_arm.urdf.xacro")
         .trajectory_execution(file_path="config/moveit_controllers.yaml")
-        .planning_pipelines(
-            pipelines=["ompl", "chomp", "pilz_industrial_motion_planner"]
-        )
         .to_moveit_configs()
     )
 
@@ -48,6 +45,8 @@ def generate_launch_description():
             moveit_config.robot_description,
             moveit_config.robot_description_semantic,
             moveit_config.robot_description_kinematics,
+            moveit_config.planning_pipelines,
+            moveit_config.joint_limits,
         ],
     )
 
@@ -73,7 +72,7 @@ def generate_launch_description():
 
     # ros2_control using FakeSystem as hardware
     ros2_controllers_path = os.path.join(
-        get_package_share_directory("robotic_arm_v3"),
+        get_package_share_directory("robotic_arm_v1"),
         "config",
         "ros2_controllers.yaml",
     )
