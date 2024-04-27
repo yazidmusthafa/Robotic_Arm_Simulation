@@ -9,7 +9,7 @@ from moveit_configs_utils import MoveItConfigsBuilder
 def generate_launch_description():
     # planning_context
     moveit_config = (
-        MoveItConfigsBuilder("robotic_arm", package_name="robotic_arm_v1")
+        MoveItConfigsBuilder("robotic_arm", package_name="robotic_arm_v3")
         .robot_description(file_path="config/robotic_arm.urdf.xacro")
         .trajectory_execution(file_path="config/moveit_controllers.yaml")
         .planning_pipelines(
@@ -36,7 +36,7 @@ def generate_launch_description():
 
     # RViz
     rviz_config_file = (
-        get_package_share_directory("robotic_arm_v1") + "/config/moveit.rviz"
+        get_package_share_directory("robotic_arm_v3") + "/config/moveit.rviz"
     )
     rviz_node = Node(
         package="rviz2",
@@ -73,7 +73,7 @@ def generate_launch_description():
 
     # ros2_control using FakeSystem as hardware
     ros2_controllers_path = os.path.join(
-        get_package_share_directory("robotic_arm_v1"),
+        get_package_share_directory("robotic_arm_v3"),
         "config",
         "ros2_controllers.yaml",
     )
@@ -91,7 +91,6 @@ def generate_launch_description():
     load_controllers = []
     for controller in [
         "arm_controller",
-        "hand_controller",
         "joint_state_broadcaster",
     ]:
         load_controllers += [

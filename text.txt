@@ -6,5 +6,3 @@
 
     with ERROR: [moveit_visual_tools]: Unable to get end effector tips from jmg
 
-
-4. 
