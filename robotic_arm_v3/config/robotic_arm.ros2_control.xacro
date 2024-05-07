@@ -6,7 +6,7 @@
         <ros2_control name="${name}" type="system">
             <hardware>
                 <!-- By default, set up controllers for simulation. This won't work on real hardware -->
-                <plugin>mock_components/GenericSystem</plugin>
+                <plugin>robotic_arm_v3/RobotSystem</plugin>
             </hardware>
             <joint name="LINK_2">
                 <command_interface name="position"/>

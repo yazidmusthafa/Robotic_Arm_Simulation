@@ -86,7 +86,7 @@ int main(int argc, char** argv)
   target_pose1.position.z = 1.363;
   waypoints.push_back(target_pose1); 
 
-  target_pose1.position.z = 1.663;
+  target_pose1.position.z = 1.663;          // An extra point to move around the Object
   waypoints.push_back(target_pose1); 
 
   // move_group.setPoseTarget(target_pose1);

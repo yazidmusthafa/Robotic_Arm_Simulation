@@ -1,13 +1,21 @@
 cmake_minimum_required(VERSION 3.22)
 project(robotic_arm_v3)
 
+# find dependencies
+set(HW_IF_INCLUDE_DEPENDS
+  pluginlib
+  rcpputils
+  hardware_interface
+)
+
+foreach(Dependency IN ITEMS ${HW_IF_INCLUDE_DEPENDS})
+  find_package(${Dependency} REQUIRED)
+endforeach()
 find_package(ament_cmake REQUIRED)
-  find_package(rclcpp REQUIRED)
+find_package(rclcpp REQUIRED)
 find_package(moveit_visual_tools REQUIRED)                        #Added##
 find_package(moveit_ros_planning_interface REQUIRED)   #Added##
 find_package(moveit_task_constructor_core REQUIRED)    #Added##
-
-ament_package()
 
 #Added##
 add_executable(robotic_arm_moveit src/robotic_arm_moveit.cpp)
@@ -21,6 +29,39 @@ ament_target_dependencies(cartesian_planning moveit_visual_tools moveit_ros_plan
 #####
 
 #Added##
+
+
+add_library(
+  robotic_arm_v3
+  SHARED
+  hardware/r6bot_hardware.cpp
+)
+
+target_compile_features(robotic_arm_v3 PUBLIC cxx_std_17)
+target_include_directories(robotic_arm_v3 PUBLIC
+$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/hardware/include>
+$<INSTALL_INTERFACE:include/robotic_arm_v3>
+)
+
+ament_target_dependencies(
+  robotic_arm_v3 PUBLIC
+  ${HW_IF_INCLUDE_DEPENDS}
+)
+
+pluginlib_export_plugin_description_file(hardware_interface robotic_arm_v3.xml)
+
+install(
+  DIRECTORY hardware/include/
+  DESTINATION include/robotic_arm_v3
+)
+
+install(TARGETS robotic_arm_v3
+  EXPORT export_robotic_arm_v3
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+
 install(TARGETS
   cartesian_planning
   linear_movement
@@ -34,3 +75,7 @@ install(
   PATTERN "setup_assistant.launch" EXCLUDE)
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 install(FILES .setup_assistant DESTINATION share/${PROJECT_NAME})
+
+ament_export_targets(export_robotic_arm_v3 HAS_LIBRARY_TARGET)
+ament_export_dependencies(${HW_IF_INCLUDE_DEPENDS})
+ament_package()

@@ -72,7 +72,7 @@ def generate_launch_description():
 
     # ros2_control using FakeSystem as hardware
     ros2_controllers_path = os.path.join(
-        get_package_share_directory("robotic_arm_v1"),
+        get_package_share_directory("robotic_arm_v3"),
         "config",
         "ros2_controllers.yaml",
     )
