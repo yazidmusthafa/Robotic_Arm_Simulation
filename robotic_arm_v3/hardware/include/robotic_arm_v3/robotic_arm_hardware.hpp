@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef ROBOTIC_ARM_V3__R6BOT_HARDWARE_HPP_
-#define ROBOTIC_ARM_V3__R6BOT_HARDWARE_HPP_
+#ifndef ROBOTIC_ARM_V3__ROBOTIC_ARM_HARDWARE_HPP_
+#define ROBOTIC_ARM_V3__ROBOTIC_ARM_HARDWARE_HPP_
 
 #include "string"
 #include "unordered_map"
@@ -57,6 +57,6 @@ protected:
     {"position", {}}, {"velocity", {}}};
 };
 
-}  // namespace ros2_control_demo_example_7
+}  // namespace robotic_arm_v3
 
-#endif  // ROS2_CONTROL_DEMO_EXAMPLE_7__R6BOT_HARDWARE_HPP_
+#endif  // ROBOTIC_ARM_V3__ROBOTIC_ARM_HARDWARE_HPP_

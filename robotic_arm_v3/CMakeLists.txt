@@ -34,7 +34,7 @@ ament_target_dependencies(cartesian_planning moveit_visual_tools moveit_ros_plan
 add_library(
   robotic_arm_v3
   SHARED
-  hardware/r6bot_hardware.cpp
+  hardware/robotic_arm_hardware.cpp
 )
 
 target_compile_features(robotic_arm_v3 PUBLIC cxx_std_17)

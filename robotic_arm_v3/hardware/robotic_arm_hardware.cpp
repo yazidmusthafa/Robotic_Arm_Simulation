@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "robotic_arm_v3/r6bot_hardware.hpp"
+#include "robotic_arm_v3/robotic_arm_hardware.hpp"
 #include <string>
 #include <vector>
 
