@@ -48,7 +48,7 @@ ament_target_dependencies(
   ${HW_IF_INCLUDE_DEPENDS}
 )
 
-pluginlib_export_plugin_description_file(hardware_interface robotic_arm_v3.xml)
+pluginlib_export_plugin_description_file(hardware_interface robotic_arm_v3.xml)     ## Needed for the Hardware interface to be seen as a plugin
 
 install(
   DIRECTORY hardware/include/
